@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>Studybench · Course practice</title>
+  </head>
+  <body>
+    <svg class="status-symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="status-incomplete" viewBox="0 0 20 20"><path d="M5 10h10" /></symbol>
+      <symbol id="status-wrong" viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8" /></symbol>
+      <symbol id="status-right" viewBox="0 0 20 20"><path d="M4.5 10l3.5 3.5 7.5-7.5" /></symbol>
+    </svg>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Studybench home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>studybench</span>
+        </a>
+        <div class="local-badge"><span aria-hidden="true"></span> Local study space</div>
+      </header>
+
+      <main>
+        <section class="page-heading">
+          <h1>Study library</h1>
+        </section>
+
+        <section class="course-toolbar" aria-label="Study settings">
+          <div class="toolbar-primary">
+            <label class="field course-field">
+              <span>Course</span>
+              <select id="course-select" aria-label="Choose course"></select>
+            </label>
+            <label class="field module-field">
+              <span>Module</span>
+              <select id="module-filter" aria-label="Choose module"><option value="">All modules</option></select>
+            </label>
+            <label class="field topic-field">
+              <span>Topic</span>
+              <select id="topic-filter" aria-label="Choose topic"><option value="">All topics</option></select>
+            </label>
+            <label class="field status-field">
+              <span>Result</span>
+              <select id="status-filter" aria-label="Choose result">
+                <option value="">All results</option>
+                <option value="incomplete">Incomplete / needs review</option>
+                <option value="wrong">Incorrect</option>
+                <option value="right">Correct</option>
+              </select>
+            </label>
+            <label class="field search-field">
+              <span>Search</span>
+              <input id="question-search" type="search" placeholder="Title, topic, or prompt" autocomplete="off" />
+            </label>
+            <button id="advanced-filters-button" class="button button-quiet advanced-filter-button" type="button" aria-expanded="false">Advanced <span id="active-filter-count"></span></button>
+            <button id="clear-filters" class="button button-quiet clear-filters" type="button">Clear</button>
+          </div>
+          <details id="more-filters" class="more-filters">
+            <summary class="visually-hidden">Advanced filters</summary>
+            <div class="toolbar-secondary">
+              <details class="filter-panel" id="objectives-panel">
+                <summary><span>Objectives</span><span id="objectives-count"></span></summary>
+                <fieldset>
+                  <legend class="visually-hidden">Learning objectives</legend>
+                  <div class="filter-actions"><button type="button" data-filter="objectives" data-selection="all">Select all</button><button type="button" data-filter="objectives" data-selection="none">Clear</button></div>
+                  <div id="objectives-options" class="filter-options"></div>
+                </fieldset>
+              </details>
+              <details class="filter-panel" id="skills-panel">
+                <summary><span>Skills</span><span id="skills-count"></span></summary>
+                <fieldset>
+                  <legend class="visually-hidden">Question skills</legend>
+                  <div class="filter-actions"><button type="button" data-filter="skills" data-selection="all">Select all</button><button type="button" data-filter="skills" data-selection="none">Clear</button></div>
+                  <div id="skills-options" class="filter-options"></div>
+                </fieldset>
+              </details>
+              <details class="filter-panel" id="provenance-panel">
+                <summary><span>Source</span><span id="provenance-count"></span></summary>
+                <fieldset>
+                  <legend class="visually-hidden">Question provenance</legend>
+                  <div class="filter-actions"><button type="button" data-filter="provenance" data-selection="all">Select all</button><button type="button" data-filter="provenance" data-selection="none">Clear</button></div>
+                  <div id="provenance-options" class="filter-options"></div>
+                </fieldset>
+              </details>
+              <details class="filter-panel" id="difficulties-panel">
+                <summary><span>Difficulty</span><span id="difficulties-count"></span></summary>
+                <fieldset>
+                  <legend class="visually-hidden">Question difficulty</legend>
+                  <div class="filter-actions"><button type="button" data-filter="difficulties" data-selection="all">Select all</button><button type="button" data-filter="difficulties" data-selection="none">Clear</button></div>
+                  <div id="difficulties-options" class="filter-options"></div>
+                </fieldset>
+              </details>
+              <details class="filter-panel" id="examFits-panel">
+                <summary><span>Exam fit</span><span id="examFits-count"></span></summary>
+                <fieldset>
+                  <legend class="visually-hidden">Exam suitability</legend>
+                  <div class="filter-actions"><button type="button" data-filter="examFits" data-selection="all">Select all</button><button type="button" data-filter="examFits" data-selection="none">Clear</button></div>
+                  <div id="examFits-options" class="filter-options"></div>
+                </fieldset>
+              </details>
+              <label class="check-field">
+                <input id="shuffle-toggle" type="checkbox" />
+                <span>Shuffle within groups</span>
+              </label>
+            </div>
+          </details>
+        </section>
+
+        <nav class="tabs" role="tablist" aria-label="Study sections">
+          <button class="tab is-active" id="practice-tab" type="button" role="tab" aria-controls="practice-view" aria-selected="true">Practice</button>
+          <button class="tab" id="flashcards-tab" type="button" role="tab" aria-controls="flashcards-view" aria-selected="false" tabindex="-1">Flashcards</button>
+          <button class="tab" id="resources-tab" type="button" role="tab" aria-controls="resources-view" aria-selected="false" tabindex="-1">Notes &amp; resources</button>
+        </nav>
+
+        <section id="practice-view" class="view">
+          <div class="practice-meta">
+            <div>
+              <p id="course-kicker" class="eyebrow">COURSE</p>
+              <h2 id="course-title">Loading course…</h2>
+            </div>
+            <p id="mastery-count" class="mastery-count"></p>
+          </div>
+
+          <section id="question-overview" aria-labelledby="overview-heading">
+            <div class="overview-heading">
+              <div>
+                <h3 id="overview-heading" tabindex="-1">Question overview</h3>
+                <p>Choose a question to start. Previous and Next follow this order.</p>
+              </div>
+              <div class="overview-heading-actions">
+                <span id="overview-count" class="question-position" role="status"></span>
+                <button id="start-practice-button" class="button button-primary" type="button">Start practicing</button>
+              </div>
+            </div>
+            <div class="status-legend" aria-label="Question status legend">
+              <span><b class="overview-status is-incomplete" aria-hidden="true"><svg class="status-icon"><use href="#status-incomplete" /></svg></b> Incomplete</span>
+              <span><b class="overview-status is-wrong" aria-hidden="true"><svg class="status-icon"><use href="#status-wrong" /></svg></b> Incorrect</span>
+              <span><b class="overview-status is-right" aria-hidden="true"><svg class="status-icon"><use href="#status-right" /></svg></b> Correct</span>
+            </div>
+            <div id="overview-list"></div>
+          </section>
+
+          <div id="question-detail" hidden>
+            <button id="overview-button" class="button button-quiet overview-back" type="button">← Question overview</button>
+            <div class="progress-track" role="progressbar" aria-label="Question progress" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
+              <div id="progress-bar" class="progress-fill"></div>
+            </div>
+
+          <article class="question-card">
+            <div class="question-topline">
+              <div class="question-tags">
+                <span id="question-type" class="pill"></span>
+                <span id="question-topic" class="topic-label"></span>
+                <span id="question-objective" class="topic-label"></span>
+                <span id="question-skill" class="pill pill-secondary"></span>
+              </div>
+              <div class="question-controls">
+                <span id="question-position" class="question-position"></span>
+              </div>
+            </div>
+            <div id="question-prompt" class="question-prompt" tabindex="-1"></div>
+            <form id="answer-form" class="answer-form"></form>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+            <div class="question-actions">
+              <button id="previous-button" class="button button-quiet" type="button">← Previous</button>
+              <div class="action-right">
+                <button id="check-button" class="button button-primary" type="button">Check answer</button>
+                <button id="next-button" class="button button-next" type="button">Next question →</button>
+              </div>
+            </div>
+          </article>
+            <p class="deck-note">Navigation follows the overview order. Results are regrouped when you return to the overview.</p>
+          </div>
+          <p class="privacy-note">Results and review status are checkpointed to a local file.</p>
+          <div class="checkpoint-controls">
+            <p id="progress-status" class="app-status" role="status"></p>
+            <button id="save-checkpoint" class="button button-quiet" type="button" disabled>Save now</button>
+          </div>
+          <p id="app-status" class="app-status" role="status"></p>
+        </section>
+
+        <section id="flashcards-view" class="view flashcards-view" hidden>
+          <div class="flashcards-heading">
+            <p class="eyebrow">RECALL PRACTICE</p>
+            <h2>Flashcards</h2>
+            <p id="flashcards-summary"></p>
+          </div>
+          <p id="flashcard-empty" class="empty-state" hidden>This course does not have flashcards yet.</p>
+          <section id="card-overview" aria-labelledby="card-overview-heading" hidden>
+            <div class="overview-heading">
+              <div>
+                <h3 id="card-overview-heading" tabindex="-1">Card overview</h3>
+                <p>Pick a card to start there, or study all cards that match the filters.</p>
+              </div>
+              <div class="overview-heading-actions">
+                <label class="check-field">
+                  <input id="card-shuffle-toggle" type="checkbox" />
+                  <span>Shuffle cards</span>
+                </label>
+                <span id="card-overview-count" class="question-position" role="status"></span>
+                <button id="card-start-button" class="button button-primary" type="button">Start studying</button>
+              </div>
+            </div>
+            <div class="flashcards-toolbar" aria-label="Flashcard filters">
+              <label class="field">
+                <span>Module</span>
+                <select id="card-module-filter" aria-label="Choose card module"><option value="">All modules</option></select>
+              </label>
+              <label class="field">
+                <span>Topic</span>
+                <select id="card-topic-filter" aria-label="Choose card topic"><option value="">All topics</option></select>
+              </label>
+              <label class="field">
+                <span>Group</span>
+                <select id="card-group-filter" aria-label="Choose card group"><option value="">All groups</option></select>
+              </label>
+              <label class="field">
+                <span>Status</span>
+                <select id="card-status-filter" aria-label="Choose card status"><option value="">All statuses</option></select>
+              </label>
+              <label class="field">
+                <span>Due</span>
+                <select id="card-due-filter" aria-label="Choose due filter"><option value="">All cards</option></select>
+              </label>
+              <button id="card-clear-filters" class="button button-quiet clear-filters" type="button">Clear</button>
+            </div>
+            <div id="card-overview-list"></div>
+          </section>
+          <button id="card-overview-button" class="button button-quiet overview-back" type="button" hidden>← Card overview</button>
+          <article id="flashcard-detail" class="flashcard-card" hidden>
+            <div class="flashcard-topline">
+              <div class="flashcard-tags">
+                <span id="flashcard-topic" class="topic-label"></span>
+                <span id="flashcard-module" class="pill pill-secondary"></span>
+                <span id="flashcard-cloze-badge" class="pill">Cloze</span>
+              </div>
+              <span id="flashcard-position" class="question-position"></span>
+            </div>
+            <div id="flashcard-front" class="flashcard-front" tabindex="-1"></div>
+            <div id="flashcard-back" class="flashcard-back" hidden></div>
+            <p id="flashcard-hint" class="flashcard-hint"></p>
+            <div class="flashcard-actions">
+              <button id="flashcard-reveal-button" class="button button-primary" type="button">Show answer</button>
+              <div id="flashcard-rating" class="flashcard-rating" hidden>
+                <button class="button flashcard-rate" type="button" data-rating="again">Again <kbd>1</kbd></button>
+                <button class="button flashcard-rate" type="button" data-rating="hard">Hard <kbd>2</kbd></button>
+                <button class="button flashcard-rate" type="button" data-rating="good">Good <kbd>3</kbd></button>
+                <button class="button flashcard-rate" type="button" data-rating="easy">Easy <kbd>4</kbd></button>
+              </div>
+            </div>
+            <div id="flashcard-review" class="source-row flashcard-review" hidden></div>
+          </article>
+          <div id="flashcard-complete" class="flashcard-complete" hidden>
+            <p id="flashcard-complete-text"></p>
+            <button id="flashcard-restart-button" class="button button-primary" type="button">Review these cards again</button>
+          </div>
+        </section>
+
+        <section id="resources-view" class="view resources-view" hidden>
+          <div class="resources-heading">
+            <p class="eyebrow">COURSE LIBRARY</p>
+            <h2>Notes &amp; resources</h2>
+            <p>Refined notes for quick review, with raw material available when you need the detail.</p>
+          </div>
+          <div class="resource-layout">
+            <aside id="resource-list" class="resource-list" aria-label="Course resources"></aside>
+            <article id="resource-content" class="resource-content">
+              <p class="empty-state">Choose a resource to read.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">Built for focused practice · Add courses by editing <code>public/courses/</code></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
