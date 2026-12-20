@@ -35,6 +35,8 @@ bank, and flashcards that link back to the note and to matching questions.
 
 ## Checks
 
+- Run `npm run validate` to check every course listed in
+  `public/courses/index.json`, including this one.
 - Run `npm test`. `src/demo.test.js` checks the bank, note, and cards, and
   `src/demo-app.test.js` loads the app with the demo course.
 - Run `npm run build` after changes to check the site still builds.

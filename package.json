@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test": "node --test"
+    "test": "node --test",
+    "validate": "node scripts/validate-courses.js"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",

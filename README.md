@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The public copy includes a small original demo course (`public/courses/demo/`) with sample questions, one note, and flashcards, so the app works on the first run. Delete it or replace it when you add your own course. Run `npm test` for tests and `npm run build` to create the site in `dist/`. Automatic progress saving requires the local Vite server (`npm run dev` or `npx vite preview`); serving `dist/` with a generic static server does not provide the progress service.
+Open the local URL printed by Vite. The public copy includes a small original demo course (`public/courses/demo/`) with sample questions, one note, and flashcards, so the app works on the first run. Delete it or replace it when you add your own course. Run `npm run validate` to check every course in `public/courses/index.json` for schema errors, missing source files, duplicate prompts, and broken card or question links. Run `npm test` for tests and `npm run build` to create the site in `dist/`. Automatic progress saving requires the local Vite server (`npm run dev` or `npx vite preview`); serving `dist/` with a generic static server does not provide the progress service.
 
 ## Add a course
 
@@ -70,9 +70,9 @@ A typical loop:
 3. **Draft practice material.** Ask the agent to draft questions and flashcards
    from the refined notes. Require an explanation, topic, difficulty, and
    source IDs for every question, and follow the field rules in this README.
-4. **Validate and review.** Run `npm test` and open the app to check the bank.
-   The app validates the bank on load and reports errors instead of skipping
-   entries. Read each generated question and explanation for correctness
+4. **Validate and review.** Run `npm run validate` and `npm test`, then open the
+   app to check the bank. The app validates the bank on load and reports errors
+   instead of skipping entries. Read each generated question and explanation for correctness
    before you rely on it.
 5. **Practice.** Use the Practice, Flashcards, and Notes & resources tabs.
 
