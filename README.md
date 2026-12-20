@@ -52,6 +52,38 @@ Markdown resources are rendered in the browser. The app sanitizes rendered HTML;
 The IBM Plex Sans interface font is bundled locally; using the app does not
 require an external font service.
 
+## Agent-assisted authoring
+
+Studybench keeps all course material as plain JSON and Markdown files. You can
+use an AI agent (for example Claude Code, Codex, or Cursor) to gather and
+organize material and to draft questions and flashcards for you to review. The
+app does not call a model provider and needs no API key. The agent works on the
+files in your repo, so the app itself stays local.
+
+A typical loop:
+
+1. **Gather sources.** Put slides, readings, and notes under
+   `resources/raw/`, and register each file in `resources/index.json`.
+2. **Refine notes.** Ask the agent to turn the raw sources into short,
+   organized notes under `resources/refined/`. Record gaps and uncertainties
+   in the course `AGENTS.md`.
+3. **Draft practice material.** Ask the agent to draft questions and flashcards
+   from the refined notes. Require an explanation, topic, difficulty, and
+   source IDs for every question, and follow the field rules in this README.
+4. **Validate and review.** Run `npm test` and open the app to check the bank.
+   The app validates the bank on load and reports errors instead of skipping
+   entries. Read each generated question and explanation for correctness
+   before you rely on it.
+5. **Practice.** Use the Practice, Flashcards, and Notes & resources tabs.
+
+Start each agent session with the [project guide](AGENTS.md) and the course's
+own `AGENTS.md`. The demo course has one:
+[`public/courses/demo/AGENTS.md`](public/courses/demo/AGENTS.md). Keep the
+course guide current when sources, scope, or gaps change.
+
+The demo course follows this pattern: one short note is the source for all six
+questions and three flashcards.
+
 ## Formatting content
 
 Question prompts, explanations, and Markdown resources support inline math
