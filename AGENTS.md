@@ -34,6 +34,9 @@ provider. Keep course content separate from app behavior.
 - `public/courses/index.json`: course registry. Each course has `course.json`,
   `questions.json`, and `resources/index.json` with raw and refined material.
   Courses with flashcards also have `flashcards.json` (authored set, optional cloze).
+- `public/courses/demo/`: a small original sample course with questions, one
+  note, and flashcards. It keeps the public app and tests non-empty; replace or
+  remove it when you add real courses.
 
 Markdown and math are rendered locally and sanitized with DOMPurify; preserve
 the MathML needed for accessible equations. See the README for authoring syntax,

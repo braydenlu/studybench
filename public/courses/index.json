@@ -1,9 +1,9 @@
 {
   "courses": [
     {
-      "id": "replace-with-course-id",
-      "title": "Template course",
-      "code": "COURSE 000"
+      "id": "demo",
+      "title": "DEMO 101 · How to Study",
+      "code": "SAMPLE COURSE"
     }
   ]
 }

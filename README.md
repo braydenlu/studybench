@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Run `npm test` for tests and `npm run build` to create the site in `dist/`. Automatic progress saving requires the local Vite server (`npm run dev` or `npx vite preview`); serving `dist/` with a generic static server does not provide the progress service.
+Open the local URL printed by Vite. The public copy includes a small original demo course (`public/courses/demo/`) with sample questions, one note, and flashcards, so the app works on the first run. Delete it or replace it when you add your own course. Run `npm test` for tests and `npm run build` to create the site in `dist/`. Automatic progress saving requires the local Vite server (`npm run dev` or `npx vite preview`); serving `dist/` with a generic static server does not provide the progress service.
 
 ## Add a course
 
@@ -21,7 +21,7 @@ Open the local URL printed by Vite. Run `npm test` for tests and `npm run build`
 2. Set matching IDs in `course.json` and `questions.json`, and replace the template `AGENTS.md` with the course's context and known gaps. To show a learning-objectives dashboard instead of the question list, set `"overview": "objectives"` in `course.json` and add `resources/refined/learning-objectives.json`.
 3. Add source material under `resources/raw/` and concise, organized notes under `resources/refined/`.
 4. Register Markdown resources in `resources/index.json`.
-5. Add the course to `public/courses/index.json`.
+5. Add the course to `public/courses/index.json`, and remove the demo course from that list if you do not need it.
 
 Markdown resources are rendered in the browser. The app sanitizes rendered HTML; keep secrets and private student data out of course files.
 The IBM Plex Sans interface font is bundled locally; using the app does not

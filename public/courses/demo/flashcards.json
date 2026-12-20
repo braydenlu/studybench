@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "courseId": "demo",
+  "cards": [
+    {
+      "id": "demo-card-001",
+      "front": "What is retrieval practice?",
+      "back": "Answering a question from memory before you look at the answer.",
+      "topic": "Retrieval practice",
+      "difficulty": "basic",
+      "sources": [
+        "demo-notes"
+      ],
+      "questionId": "demo-retrieval-choice"
+    },
+    {
+      "id": "demo-card-002",
+      "front": "Spaced practice means reviewing a topic again after a {{break of time}}.",
+      "back": "Spaced practice means reviewing a topic again after a break of time.",
+      "topic": "Spaced practice",
+      "difficulty": "basic",
+      "cloze": true,
+      "sources": [
+        "demo-notes"
+      ],
+      "questionId": "demo-spacing-tf"
+    },
+    {
+      "id": "demo-card-003",
+      "front": "Why is feedback useful after you try a practice question?",
+      "back": "It lets you find and fix errors early, before you practice the mistake again.",
+      "topic": "Feedback",
+      "difficulty": "basic",
+      "sources": [
+        "demo-notes"
+      ],
+      "questionId": "demo-terms-match"
+    }
+  ]
+}

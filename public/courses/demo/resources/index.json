@@ -1,0 +1,11 @@
+{
+  "resources": [
+    {
+      "id": "demo-notes",
+      "title": "How to study: demo notes",
+      "category": "refined",
+      "path": "resources/refined/study-notes.md",
+      "summary": "A short original note about retrieval practice, spacing, and feedback."
+    }
+  ]
+}

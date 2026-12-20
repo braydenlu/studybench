@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "courseId": "demo",
+  "questions": [
+    {
+      "id": "demo-retrieval-choice",
+      "group": "Quick check",
+      "type": "single_choice",
+      "topic": "Retrieval practice",
+      "difficulty": "basic",
+      "title": "Active recall",
+      "prompt": "Which activity is an example of retrieval practice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Re-reading your notes from start to finish"
+        },
+        {
+          "id": "b",
+          "text": "Answering a practice question from memory"
+        },
+        {
+          "id": "c",
+          "text": "Highlighting the key words in a chapter"
+        },
+        {
+          "id": "d",
+          "text": "Copying a worked example word for word"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Retrieval practice means pulling an answer out of memory. Reading, highlighting, and copying keep the answer in front of you.",
+      "sources": [
+        "demo-notes"
+      ]
+    },
+    {
+      "id": "demo-spacing-tf",
+      "group": "Quick check",
+      "type": "true_false",
+      "topic": "Spaced practice",
+      "difficulty": "basic",
+      "title": "Spaced review",
+      "prompt": "Spreading review sessions over several days usually helps memory more than one long session.",
+      "answer": true,
+      "explanation": "Spaced practice gives memory time to consolidate between sessions, so the material lasts longer.",
+      "sources": [
+        "demo-notes"
+      ]
+    },
+    {
+      "id": "demo-recall-multi",
+      "group": "Quick check",
+      "type": "multi_select",
+      "topic": "Retrieval practice",
+      "difficulty": "basic",
+      "title": "Good study actions",
+      "prompt": "Which actions use active recall? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Say a definition aloud without looking at your notes"
+        },
+        {
+          "id": "b",
+          "text": "Write a summary from memory, then check it"
+        },
+        {
+          "id": "c",
+          "text": "Read a highlighted page again"
+        },
+        {
+          "id": "d",
+          "text": "Copy a paragraph into your notebook"
+        }
+      ],
+      "answer": [
+        "a",
+        "b"
+      ],
+      "explanation": "Both actions ask you to produce an answer from memory before you look at the source. Re-reading and copying do not.",
+      "sources": [
+        "demo-notes"
+      ]
+    },
+    {
+      "id": "demo-consolidate-blank",
+      "group": "Quick check",
+      "type": "fill_blank",
+      "topic": "Spaced practice",
+      "difficulty": "basic",
+      "title": "A break between sessions",
+      "prompt": "The demo note says that a break between study sessions gives memory time to {{blank}}.",
+      "blanks": [
+        {
+          "id": "blank",
+          "prompt": "Missing word",
+          "answers": [
+            "consolidate"
+          ]
+        }
+      ],
+      "explanation": "A small break between sessions lets memory consolidate, which is why spacing helps.",
+      "sources": [
+        "demo-notes"
+      ]
+    },
+    {
+      "id": "demo-study-order",
+      "group": "Applied",
+      "type": "ordering",
+      "topic": "Study routine",
+      "difficulty": "intermediate",
+      "title": "A study session",
+      "prompt": "Put the steps of one study session in a good order.",
+      "items": [
+        {
+          "id": "preview",
+          "text": "Preview the section headings."
+        },
+        {
+          "id": "study",
+          "text": "Study one small section."
+        },
+        {
+          "id": "recall",
+          "text": "Close the notes and write down what you remember."
+        },
+        {
+          "id": "check",
+          "text": "Open the notes and check what you missed."
+        },
+        {
+          "id": "plan",
+          "text": "Plan the date of the next review."
+        }
+      ],
+      "answer": [
+        "preview",
+        "study",
+        "recall",
+        "check",
+        "plan"
+      ],
+      "explanation": "Try to recall the section before you check the notes, then space the next review.",
+      "sources": [
+        "demo-notes"
+      ]
+    },
+    {
+      "id": "demo-terms-match",
+      "group": "Applied",
+      "type": "matching",
+      "topic": "Study terms",
+      "difficulty": "intermediate",
+      "title": "Study terms",
+      "prompt": "Match each study term to its meaning.",
+      "pairs": [
+        {
+          "id": "retrieval",
+          "left": "Retrieval practice"
+        },
+        {
+          "id": "spacing",
+          "left": "Spaced practice"
+        },
+        {
+          "id": "feedback",
+          "left": "Feedback"
+        }
+      ],
+      "matchOptions": [
+        {
+          "id": "x",
+          "text": "Answering from memory before you look at the answer"
+        },
+        {
+          "id": "y",
+          "text": "Reviewing a topic again after a break of one or more days"
+        },
+        {
+          "id": "z",
+          "text": "Checking your answer and fixing errors soon after you try"
+        },
+        {
+          "id": "w",
+          "text": "Reading the same page many times in one sitting"
+        }
+      ],
+      "answer": {
+        "retrieval": "x",
+        "spacing": "y",
+        "feedback": "z"
+      },
+      "explanation": "Retrieval practice builds recall, spaced practice spreads review over time, and feedback corrects errors early.",
+      "sources": [
+        "demo-notes"
+      ]
+    }
+  ]
+}
