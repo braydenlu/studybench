@@ -8,7 +8,9 @@ context changes.
 
 ## Run locally
 
-```powershell
+Use Node.js 20 or newer.
+
+```
 npm install
 npm run dev
 ```
@@ -18,10 +20,33 @@ Open the local URL printed by Vite. The public copy includes a small original de
 ## Add a course
 
 1. Copy `public/courses/_template/` to `public/courses/<course-id>/`.
-2. Set matching IDs in `course.json` and `questions.json`, and replace the template `AGENTS.md` with the course's context and known gaps. To show a learning-objectives dashboard instead of the question list, set `"overview": "objectives"` in `course.json` and add `resources/refined/learning-objectives.json`.
+2. Set matching IDs in `course.json` and `questions.json`, and replace the template `AGENTS.md` with the course's context and known gaps.
 3. Add source material under `resources/raw/` and concise, organized notes under `resources/refined/`.
 4. Register Markdown resources in `resources/index.json`.
 5. Add the course to `public/courses/index.json`, and remove the demo course from that list if you do not need it.
+
+### Objectives overview
+
+To show a learning-objectives dashboard instead of the question list, set
+`"overview": "objectives"` in `course.json` and add
+`resources/refined/learning-objectives.json`. The file lists modules, each with
+an `id`, a `title`, and `objectives` with `id` and `text`. Every question
+needs a `moduleId` that matches a module `id`, and `objectiveIds` that match
+objective `id` values. For example:
+
+```json
+{
+  "modules": [
+    {
+      "id": "unit-1",
+      "title": "Unit 1",
+      "objectives": [
+        { "id": "u1-main-idea", "text": "Explain the main idea in your own words." }
+      ]
+    }
+  ]
+}
+```
 
 Markdown resources are rendered in the browser. The app sanitizes rendered HTML; keep secrets and private student data out of course files.
 The IBM Plex Sans interface font is bundled locally; using the app does not
@@ -65,7 +90,7 @@ Supported statically graded types:
   column. Cells have unique IDs, a `columnId`, and either a numeric `answer`
   with optional `tolerance`, or an array of accepted text `answers`.
 
-Every question needs a unique `id`, `topic`, `prompt`, `explanation`, and optional `sources` array containing resource IDs. An optional short `title` improves overview scanning. Set a non-empty `group` per question or a `defaultQuestionGroup` for the bank; a question's group overrides the default. Group names are course-defined. Older `style` and `defaultQuestionStyle` values remain supported as legacy groups. See the course banks for examples.
+Every question needs a unique `id`, `topic`, `prompt`, `explanation`, and optional `sources` array containing resource IDs. An optional short `title` improves overview scanning. Set a non-empty `group` per question or a `defaultQuestionGroup` for the bank; a question's group overrides the default. Group names are course-defined. Older `style` and `defaultQuestionStyle` values remain supported as legacy groups. See the demo course for examples.
 
 After checking, answers show item-level feedback where applicable. A matching pair, fill-in blank, numeric-group part, or choice option may also have an `explanation` field. The question's shared explanation appears once in the main feedback, rather than beneath each item.
 
@@ -73,7 +98,7 @@ After checking, answers show item-level feedback where applicable. A matching pa
 
 Courses can add a `flashcards.json` next to `questions.json` with `schemaVersion: 1`, a matching `courseId`, and a `cards` array. Each card needs a unique `id`, `front`, `back`, `topic`, and one or more registered `sources`. Optional fields: `moduleId`, `group`, `difficulty`, `objectiveIds`, `questionId`, and `cloze`. Set `cloze: true` when the front hides answers in `{{...}}` blanks; the back shows the complete text. Cards use the same Markdown and math rendering as questions. The validator is in `src/flashcards.js`.
 
-The Flashcards tab opens with a card overview. Filter cards by module, topic, group, and status (new, learning, known). Each filter option shows its card count, and each overview group shows its status counts. Pick a card to start there, or Study to review all matching cards. The study view shows one card at a time. Use Show answer (Space) to reveal the back, then rate recall with Again, Hard, Good, or Easy (keys 1–4). Again repeats the card later in the same session. Ratings save to the course's entry in `data/progress.json` under `cards`, next to question progress. Cards also have due dates; use the due filter to study only cards due now.
+The Flashcards tab opens with a card overview. Filter cards by module, topic, group, status (new, learning, known), and due now. Each filter option shows its card count, and each overview group shows its status counts. Pick a card to start there, or choose Start studying to review all matching cards. The study view shows one card at a time. Use Show answer (Space) to reveal the back, then rate recall with Again, Hard, Good, or Easy (keys 1–4). Again repeats the card later in the same session. Ratings save to the course's entry in `data/progress.json` under `cards`, next to question progress. Cards have due dates: new cards are not due, a card rated Again is due now, and the other ratings set a due date one or more days ahead. Use the due filter to study only cards due now.
 
 ## Progress and privacy
 
@@ -89,7 +114,7 @@ regrouped only when you return to the overview.
 
 The overview also provides title/topic/prompt/type search, a clear-filters
 action, and collapsible group and result sections. A visible status legend
-identifies incomplete, incorrect, and correct cards. Unfinished answers are kept
+identifies incomplete, incorrect, and correct questions. Unfinished answers are kept
 while switching filters or moving away and back in the current course; returning
 to a submitted question restores its answer and feedback.
 On narrow screens, group, topic, result, and shuffle controls start collapsed
