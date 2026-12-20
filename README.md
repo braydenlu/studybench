@@ -81,6 +81,9 @@ own `AGENTS.md`. The demo course has one:
 [`public/courses/demo/AGENTS.md`](public/courses/demo/AGENTS.md). Keep the
 course guide current when sources, scope, or gaps change.
 
+For a ready-to-use prompt, see
+[`prompts/draft-from-notes.md`](prompts/draft-from-notes.md).
+
 The demo course follows this pattern: one short note is the source for all six
 questions and three flashcards.
 
